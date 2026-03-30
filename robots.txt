@@ -1,0 +1,18 @@
+# Robots.txt for Vyantra Studio
+# https://vyantrastudio.in
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /template-1-teal-premium.html
+Allow: /template-2-blue-gradient.html
+Allow: /template-3-simple-classic.html
+Allow: /template-4-guruvayoor.html
+Allow: /css/
+Allow: /js/
+
+Disallow: /tmp/
+Disallow: /*.bak$
+
+# Sitemap
+Sitemap: https://vyantrastudio.in/sitemap.xml

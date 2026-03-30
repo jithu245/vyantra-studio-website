@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teal Premium Dental Clinic Website Design | Vyantra Studio</title>
+    <meta name="description" content="Preview the Teal Premium dental website template by Vyantra Studio. Modern, high-conversion design for dental clinics in Kerala.">
+    <link rel="canonical" href="https://vyantrastudio.in/template-1-teal-premium.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0e7490;
+            --primary-light: #22d3ee;
+            --primary-dark: #064e5c;
+            --accent: #f0fdfa;
+            --gold: #d4a853;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --white: #ffffff;
+            --shadow: 0 4px 30px rgba(14, 116, 144, 0.08);
+            --shadow-lg: 0 20px 60px rgba(14, 116, 144, 0.12);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--light-gray); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 8px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .navbar:not(.scrolled) .logo-text {
+            color: var(--white);
+        }
+
+        .navbar:not(.scrolled) .logo-icon {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navbar:not(.scrolled) .nav-links a {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .navbar:not(.scrolled) .nav-links a:hover {
+            color: white;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--accent);
+        }
+
+        .nav-links .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+
+        .nav-links .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 116, 144, 0.3);
+        }
+
+        .navbar:not(.scrolled) .nav-links .nav-cta {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .navbar:not(.scrolled) .nav-links .nav-cta:hover {
+            background: white;
+            color: var(--primary) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--dark);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .navbar:not(.scrolled) .mobile-toggle span {
+            background: white;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+            background: var(--dark) !important;
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+            background: var(--dark) !important;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(165deg, #042f38 0%, #0a5c6e 40%, #0e7490 70%, #1596b5 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 168, 83, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-badge i {
+            font-size: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 62px);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease 0.15s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary-light), #a5f3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 36px;
+            max-width: 480px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.45s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .stat-number span {
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 420px;
+            height: 500px;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image-main .tooth-icon {
+            font-size: 160px;
+            color: rgba(255,255,255,0.08);
+            position: absolute;
+        }
+
+        .hero-image-main .hero-smile-graphic {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-smile-graphic i {
+            font-size: 80px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-smile-graphic p {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            z-index: 3;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 30px;
+            right: -30px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 60px;
+            left: -40px;
+            animation-delay: 1.5s;
+        }
+
+        .floating-card.card-3 {
+            bottom: -10px;
+            right: 20px;
+            animation-delay: 3s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .floating-card .card-icon.green {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .floating-card .card-icon.blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .floating-card .card-icon.amber {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .floating-card .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .floating-card .card-sub {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .floating-card .card-rating {
+            display: flex;
+            gap: 2px;
+            margin-top: 4px;
+        }
+
+        .floating-card .card-rating i {
+            font-size: 11px;
+            color: #f59e0b;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== SECTION COMMONS ===== */
+        .section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 560px;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .section-desc {
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-box {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-box::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            opacity: 0.1;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .about-image-box i {
+            font-size: 120px;
+            color: var(--primary);
+            opacity: 0.15;
+        }
+
+        .about-image-box .about-inner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .about-image-box .about-inner-content .about-big-icon {
+            font-size: 80px;
+            color: var(--primary);
+            opacity: 0.4;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .about-exp-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -20px;
+            background: white;
+            padding: 20px 28px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3;
+        }
+
+        .about-exp-badge .exp-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .about-exp-badge .exp-text {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .about-content .section-tag,
+        .about-content .section-title,
+        .about-content .section-desc {
+            text-align: left;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .about-feature:hover {
+            background: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .about-feature i {
+            color: var(--primary);
+            font-size: 16px;
+            width: 20px;
+        }
+
+        .about-feature span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(14, 116, 144, 0.08);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== WHY CHOOSE ===== */
+        .why-choose {
+            background: linear-gradient(165deg, #042f38 0%, #0a5c6e 40%, #0e7490 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.08), transparent);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .why-choose .section-tag {
+            background: rgba(255,255,255,0.1);
+            color: var(--primary-light);
+        }
+
+        .why-choose .section-title {
+            color: white;
+        }
+
+        .why-choose .section-desc {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 36px 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .why-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.05));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary-light);
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .why-card:hover .why-card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .why-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.7;
+        }
+
+        /* ===== TEAM ===== */
+        .team {
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .team-avatar { margin: 0 auto 20px; }
+
+        .team-card:hover .team-avatar { margin: 0 auto 20px; }
+
+        
+
+        .team-card:hover 
+
+        .team-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .team-card .team-role {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .team-card .team-qual {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--light-gray);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-card .quote-icon {
+            font-size: 32px;
+            color: var(--primary);
+            opacity: 0.15;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .testimonial-author-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .testimonial-author-info span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-stars i {
+            color: #f59e0b;
+            font-size: 13px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            height: 240px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-row: span 2;
+            height: 100%;
+        }
+
+        .gallery-item i {
+            font-size: 40px;
+            color: var(--primary);
+            opacity: 0.2;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item:hover i {
+            opacity: 0.4;
+            transform: scale(1.1);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(14,116,144,0.8), rgba(34,211,238,0.6));
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .gallery-overlay i {
+            color: white !important;
+            opacity: 1 !important;
+            font-size: 24px !important;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--light-gray);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .contact-card:hover {
+            border-color: rgba(14, 116, 144, 0.1);
+            box-shadow: var(--shadow);
+            transform: translateX(4px);
+        }
+
+        .contact-card-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--accent);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover .contact-card-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-dark);
+        }
+
+        .map-wrapper {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid rgba(14, 116, 144, 0.1);
+        }
+
+        .map-placeholder {
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 60px;
+            color: var(--primary);
+            opacity: 0.3;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .map-placeholder p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .working-hours {
+            background: white;
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-top: 20px;
+        }
+
+        .working-hours h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .working-hours h3 i {
+            color: var(--primary);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 14px;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .hours-row .time {
+            color: var(--gray);
+        }
+
+        .hours-row .closed {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(165deg, #042f38, #0e7490);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(34,211,238,0.1), transparent);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.5vw, 42px);
+            color: white;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-cta-primary {
+            background: white;
+            color: var(--primary);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-cta-secondary:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0a1628;
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo-text {
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+
+        .footer-bottom a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        .designed-by {
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+
+        .designed-by a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .designed-by a:hover {
+            color: white;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 8px 24px rgba(14, 116, 144, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--primary-dark);
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 999;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: var(--transition);
+            width: 260px;
+            text-align: center;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .mobile-menu .mobile-cta {
+            margin-top: 16px;
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 998;
+        }
+
+        .whatsapp-float a {
+            width: 56px;
+            height: 56px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float a:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-desc { margin: 0 auto 36px; }
+            .hero-btns { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-content { text-align: center; }
+            .about-content .section-tag, .about-content .section-title, .about-content .section-desc { text-align: center; }
+            .about-content .section-desc { margin: 0 auto; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .section { padding: 70px 0; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-row: span 1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .about-features { grid-template-columns: 1fr; }
+            .about-image-box { height: 350px; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .footer-bottom { justify-content: center; text-align: center; }
+            .hero-stats { flex-direction: row; gap: 24px; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .whatsapp-float { bottom: 20px; left: 20px; }
+            .back-to-top { bottom: 20px; right: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats { flex-wrap: wrap; }
+            .stat-item { min-width: 80px; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.6s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-icon {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--light-gray);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader p {
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ===== MOBILE BOTTOM BAR ===== */
+        .mobile-bottom-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 997;
+            background: white;
+            padding: 10px 16px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            gap: 10px;
+        }
+        .mobile-bottom-bar a {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .mobile-bottom-bar .call-btn {
+            background: var(--primary);
+            color: white;
+        }
+        .mobile-bottom-bar .whatsapp-btn {
+            background: #25d366;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .mobile-bottom-bar { display: flex; }
+            body { padding-bottom: 70px; }
+            .whatsapp-float { bottom: 90px; }
+            .back-to-top { bottom: 90px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- DEMO BANNER -->
+    <div style="background:linear-gradient(135deg,#0f172a,#1e3a5f);color:white;padding:11px 20px;text-align:center;font-size:13.5px;font-family:inherit;position:relative;z-index:9999;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+        <span style="opacity:0.75;">&#9889; This is a sample website.</span>
+        <strong style="color:#4ade80;">Want one for your clinic?</strong>
+        <a href="https://wa.me/918086575738?text=Hi%2C%20I%20saw%20your%20sample%20dental%20website%20and%20I%27m%20interested." target="_blank" rel="noopener" style="background:#25d366;color:white;padding:6px 16px;border-radius:50px;font-weight:700;text-decoration:none;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.554 4.112 1.522 5.845L.057 23.428a.5.5 0 0 0 .614.614l5.584-1.465A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.073-1.387l-.362-.214-3.755.985.998-3.648-.235-.374A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Contact Vyantra Studio
+        </a>
+    </div>
+
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-icon"></div>
+        <p>SmileCare Dental</p>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="width:100%;height:100%;display:block;">
+  <path d="M24 4C18.5 4 13.5 7.5 11.5 12C9.5 9 6.5 8 4.5 10C2.5 12 2.5 16.5 4.5 20.5C6 23.5 6.5 27.5 6.5 31C6.5 37.5 8.5 45 13 45C16.5 45 17.5 41 19.5 38C21 35.5 22.5 34 24 34C25.5 34 27 35.5 28.5 38C30.5 41 31.5 45 35 45C39.5 45 41.5 37.5 41.5 31C41.5 27.5 42 23.5 43.5 20.5C45.5 16.5 45.5 12 43.5 10C41.5 8 38.5 9 36.5 12C34.5 7.5 29.5 4 24 4Z" fill="rgba(255,255,255,0.92)"/>
+  <path d="M24 4C18.5 4 13.5 7.5 11.5 12C9.5 9 6.5 8 4.5 10C2.5 12 2.5 16.5 4.5 20.5C6 23.5 6.5 27.5 6.5 31C6.5 37.5 8.5 45 13 45C16.5 45 17.5 41 19.5 38C21 35.5 22.5 34 24 34C25.5 34 27 35.5 28.5 38C30.5 41 31.5 45 35 45C39.5 45 41.5 37.5 41.5 31C41.5 27.5 42 23.5 43.5 20.5C45.5 16.5 45.5 12 43.5 10C41.5 8 38.5 9 36.5 12C34.5 7.5 29.5 4 24 4Z" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <ellipse cx="17.5" cy="17" rx="2.5" ry="3" fill="rgba(200,240,255,0.4)"/>
+  <ellipse cx="30.5" cy="17" rx="2.5" ry="3" fill="rgba(200,240,255,0.4)"/>
+  <path d="M18 27C19.5 26 22 25.5 24 25.5C26 25.5 28.5 26 30 27" stroke="rgba(200,240,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+                <div class="logo-text">Smile<span>Care</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#team">Doctors</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:+919876543210" class="nav-cta"><i class="fas fa-phone"></i> Call Now</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle" onclick="toggleMobile()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMobile()">Home</a>
+        <a href="#about" onclick="closeMobile()">About</a>
+        <a href="#services" onclick="closeMobile()">Services</a>
+        <a href="#team" onclick="closeMobile()">Doctors</a>
+        <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+        <a href="#contact" onclick="closeMobile()">Contact</a>
+        <a href="tel:+919876543210" class="mobile-cta" onclick="closeMobile()"><i class="fas fa-phone"></i> Call Now</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-particles">
+            <div class="particle" style="left:10%;animation-duration:12s;width:3px;height:3px;"></div>
+            <div class="particle" style="left:20%;animation-duration:18s;animation-delay:2s;width:5px;height:5px;"></div>
+            <div class="particle" style="left:35%;animation-duration:15s;animation-delay:4s;"></div>
+            <div class="particle" style="left:50%;animation-duration:20s;animation-delay:1s;width:6px;height:6px;"></div>
+            <div class="particle" style="left:65%;animation-duration:14s;animation-delay:3s;"></div>
+            <div class="particle" style="left:80%;animation-duration:16s;animation-delay:5s;width:5px;height:5px;"></div>
+            <div class="particle" style="left:90%;animation-duration:22s;animation-delay:2s;"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-circle"></i>
+                    Trusted Dental Care in Kerala
+                </div>
+                <h1>Your Smile Deserves the <span class="highlight">Best Care</span></h1>
+                <p class="hero-desc">Experience world-class dental treatments with our team of expert dentists. Modern technology, gentle care, and beautiful results — all in the heart of Kerala.</p>
+                <div class="hero-btns">
+                    <a href="tel:+919876543210" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Call Us Today
+                    </a>
+                    <a href="#services" class="btn btn-outline">
+                        Our Services <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15<span>+</span></div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10K<span>+</span></div>
+                        <div class="stat-label">Happy Patients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9<span>★</span></div>
+                        <div class="stat-label">Google Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-main">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#22d3ee18;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-hospital-user" style="font-size:26px;color:#22d3ee;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Clinic Hero Image</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with your clinic photo</p>
+  </div>
+</div>
+                    </div>
+                    <div class="floating-card card-1">
+                        <div class="card-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="card-title">100% Safe</div>
+                        <div class="card-sub">Sterilized Equipment</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-icon blue"><i class="fas fa-award"></i></div>
+                        <div class="card-title">Certified Experts</div>
+                        <div class="card-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-icon amber"><i class="fas fa-shield-alt"></i></div>
+                        <div class="card-title">Painless Treatment</div>
+                        <div class="card-sub">Gentle & Caring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-image-box">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-image" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">About / Clinic Interior Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with clinic interior or team photo</p>
+  </div>
+</div>
+                    </div>
+                    <div class="about-exp-badge">
+                        <div class="exp-number">15+</div>
+                        <div class="exp-text">Years of Excellence</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-tag reveal">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </div>
+                    <h2 class="section-title reveal reveal-delay-1">Dedicated to Your <br>Oral Health & Smile</h2>
+                    <p class="section-desc reveal reveal-delay-2">
+                        SmileCare Dental Clinic has been serving the people of Kerala with exceptional dental care since 2009. Our state-of-the-art facility combines advanced technology with a warm, welcoming environment to ensure every visit is comfortable and effective.
+                    </p>
+                    <p class="section-desc reveal reveal-delay-3" style="margin-top: 12px;">
+                        We believe every patient deserves personalized attention and the highest standard of dental care. From routine check-ups to complex procedures, our experienced team is here for you.
+                    </p>
+                    <div class="about-features reveal reveal-delay-4">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Advanced Technology</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Painless Procedures</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Affordable Pricing</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Family Friendly</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Emergency Care</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Insurance Accepted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-stethoscope"></i> Our Services</div>
+                <h2 class="section-title reveal reveal-delay-1">Comprehensive Dental <br>Care Solutions</h2>
+                <p class="section-desc reveal reveal-delay-2">We offer a full range of dental services using the latest techniques and technology to give you the best possible results.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-teeth"></i></div>
+                    <h3>General Dentistry</h3>
+                    <p>Comprehensive check-ups, cleanings, fillings, and preventive care to maintain your oral health.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon"><i class="fas wand-magic-sparkles"></i></div>
+                    <h3>Cosmetic Dentistry</h3>
+                    <p>Teeth whitening, veneers, and smile makeovers to enhance your natural beauty.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon"><i class="fas fa-tooth"></i></div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent tooth replacement solutions that look, feel, and function like natural teeth.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Root Canal Treatment</h3>
+                    <p>Painless root canal therapy using modern techniques to save your natural teeth.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon"><i class="fas teeth-open"></i></div>
+                    <h3>Orthodontics</h3>
+                    <p>Braces and aligners for perfectly straight teeth. Options for children and adults.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Pediatric Dentistry</h3>
+                    <p>Gentle and fun dental care specially designed for children of all ages.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-x-ray"></i></div>
+                    <h3>Digital X-Rays</h3>
+                    <p>Advanced digital imaging for accurate diagnosis with minimal radiation exposure.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon"><i class="fas fa-cut"></i></div>
+                    <h3>Oral Surgery</h3>
+                    <p>Wisdom tooth extraction, jaw surgery, and other surgical dental procedures.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Crowns & Bridges</h3>
+                    <p>Custom-crafted dental crowns and bridges to restore damaged or missing teeth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section class="section why-choose">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-star"></i> Why Choose Us</div>
+                <h2 class="section-title reveal reveal-delay-1">What Makes Us <br>Different</h2>
+                <p class="section-desc reveal reveal-delay-2">We combine expertise, technology, and compassion to deliver dental care that exceeds expectations.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-card-icon"><i class="fas user-doctor"></i></div>
+                    <h3>Expert Doctors</h3>
+                    <p>Highly qualified dentists with years of specialized experience</p>
+                </div>
+                <div class="why-card reveal reveal-delay-1">
+                    <div class="why-card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Modern Equipment</h3>
+                    <p>Latest dental technology for precise and effective treatments</p>
+                </div>
+                <div class="why-card reveal reveal-delay-2">
+                    <div class="why-card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Gentle Care</h3>
+                    <p>Painless procedures with a warm and comforting approach</p>
+                </div>
+                <div class="why-card reveal reveal-delay-3">
+                    <div class="why-card-icon"><i class="fas fa-tags"></i></div>
+                    <h3>Fair Pricing</h3>
+                    <p>Transparent pricing with flexible payment options available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section team" id="team">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-users"></i> Our Team</div>
+                <h2 class="section-title reveal reveal-delay-1">Meet Our Expert <br>Dentists</h2>
+                <p class="section-desc reveal reveal-delay-2">Our team of skilled professionals is dedicated to providing you with the best dental care experience.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-avatar"><i class="fas user-doctor"></i></div>
+                    <h3>Dr. Arun Kumar</h3>
+                    <p class="team-role">Chief Dental Surgeon</p>
+                    <p class="team-qual">MDS, BDS — 18 Years Exp.</p>
+                </div>
+                <div class="team-card reveal reveal-delay-1">
+                    <div class="team-avatar"><i class="fas user-doctor"></i></div>
+                    <h3>Dr. Priya Menon</h3>
+                    <p class="team-role">Orthodontist</p>
+                    <p class="team-qual">MDS Orthodontics — 12 Years Exp.</p>
+                </div>
+                <div class="team-card reveal reveal-delay-2">
+                    <div class="team-avatar"><i class="fas user-doctor"></i></div>
+                    <h3>Dr. Rahul Nair</h3>
+                    <p class="team-role">Implantologist</p>
+                    <p class="team-qual">MDS Prosthodontics — 10 Years Exp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-heart"></i> Testimonials</div>
+                <h2 class="section-title reveal reveal-delay-1">What Our Patients <br>Say About Us</h2>
+                <p class="section-desc reveal reveal-delay-2">Real stories from real patients who trust us with their smiles.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"The best dental experience I've ever had! Dr. Arun and his team are incredibly professional and caring. My smile has never looked better."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-avatar">SM</div>
+                        <div class="testimonial-author-info">
+                            <h4>Sreelakshmi M.</h4>
+                            <span>Kochi, Kerala</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"I was terrified of dental visits, but SmileCare changed everything. The painless treatment and friendly staff made me feel completely at ease."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-avatar">RK</div>
+                        <div class="testimonial-author-info">
+                            <h4>Rajesh K.</h4>
+                            <span>Thrissur, Kerala</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"My kids actually look forward to their dental visits now! Dr. Priya is wonderful with children. Highly recommend for the whole family."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-avatar">AN</div>
+                        <div class="testimonial-author-info">
+                            <h4>Anjali N.</h4>
+                            <span>Calicut, Kerala</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-images"></i> Gallery</div>
+                <h2 class="section-title reveal reveal-delay-1">Our Modern <br>Clinic & Facility</h2>
+                <p class="section-desc reveal reveal-delay-2">Take a look at our state-of-the-art dental facility designed for your comfort.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-couch" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Reception Area — Add Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with actual photo</p>
+  </div>
+</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-bed-pulse" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Treatment Room — Add Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with actual photo</p>
+  </div>
+</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-x-ray" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Digital X-Ray Suite — Add Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with actual photo</p>
+  </div>
+</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-chair-office" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Waiting Lounge — Add Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with actual photo</p>
+  </div>
+</div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px dashed #bde0f0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;">
+  <div style="width:64px;height:64px;background:#0e749018;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+    <i class="fas fa-microscope" style="font-size:26px;color:#0e7490;opacity:0.7;"></i>
+  </div>
+  <div style="text-align:center;">
+    <p style="font-weight:600;color:#4a6f7c;font-size:13px;margin:0;">Lab & Equipment — Add Photo</p>
+    <p style="font-size:11px;color:#aaa;margin-top:6px;">Replace with actual photo</p>
+  </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="reveal">Ready for a Healthier, <br>Brighter Smile?</h2>
+            <p class="reveal reveal-delay-1">Get in touch with us today and take the first step towards your perfect smile.</p>
+            <div class="cta-buttons reveal reveal-delay-2">
+                <a href="tel:+919876543210" class="btn-cta-primary">
+                    <i class="fas fa-phone"></i> Call +91 98765 43210
+                </a>
+                <a href="https://wa.me/919876543210" class="btn-cta-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag reveal"><i class="fas fa-map-marker-alt"></i> Contact Us</div>
+                <h2 class="section-title reveal reveal-delay-1">Get in Touch <br>With Us</h2>
+                <p class="section-desc reveal reveal-delay-2">We'd love to hear from you. Reach out through any of the channels below.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-section">
+                    <div class="contact-card reveal">
+                        <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>SmileCare Dental Clinic<br>2nd Floor, City Centre Mall<br>MG Road, Ernakulam<br>Kochi, Kerala - 682011</p>
+                        </div>
+                    </div>
+                    <div class="contact-card reveal reveal-delay-1">
+                        <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                            <p><a href="tel:+914842345678">+91 484 234 5678</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card reveal reveal-delay-2">
+                        <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h3>Email Address</h3>
+                            <p><a href="mailto:info@smilecaredental.com">info@smilecaredental.com</a></p>
+                            <p><a href="mailto:info@smilecaredental.com">info@smilecaredental.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card reveal reveal-delay-3">
+                        <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a></p>
+                            <p style="font-size: 12px; color: var(--gray); margin-top: 2px;">Quick replies available</p>
+                        </div>
+                    </div>
+
+                    <div class="working-hours reveal">
+                        <h3><i class="fas fa-clock"></i> Working Hours</h3>
+                        <div class="hours-row">
+                            <span class="day">Monday - Friday</span>
+                            <span class="time">9:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Saturday</span>
+                            <span class="time">9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Sunday</span>
+                            <span class="time">10:00 AM - 2:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Public Holidays</span>
+                            <span class="closed">Closed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-wrapper reveal reveal-delay-1">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7843.464456324169!2d76.04209285988655!3d10.60009645797784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba794f31c626807%3A0xac0b86b4f010f5e6!2sThiruvenkidom%2C%20Guruvayur%2C%20Kerala%20680101!5e0!3m2!1sen!2sin!4v1774513098763!5m2!1sen!2sin" width="100%" height="450" style="border:0;border-radius:16px;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="width:100%;height:100%;display:block;">
+  <path d="M24 4C18.5 4 13.5 7.5 11.5 12C9.5 9 6.5 8 4.5 10C2.5 12 2.5 16.5 4.5 20.5C6 23.5 6.5 27.5 6.5 31C6.5 37.5 8.5 45 13 45C16.5 45 17.5 41 19.5 38C21 35.5 22.5 34 24 34C25.5 34 27 35.5 28.5 38C30.5 41 31.5 45 35 45C39.5 45 41.5 37.5 41.5 31C41.5 27.5 42 23.5 43.5 20.5C45.5 16.5 45.5 12 43.5 10C41.5 8 38.5 9 36.5 12C34.5 7.5 29.5 4 24 4Z" fill="rgba(255,255,255,0.92)"/>
+  <path d="M24 4C18.5 4 13.5 7.5 11.5 12C9.5 9 6.5 8 4.5 10C2.5 12 2.5 16.5 4.5 20.5C6 23.5 6.5 27.5 6.5 31C6.5 37.5 8.5 45 13 45C16.5 45 17.5 41 19.5 38C21 35.5 22.5 34 24 34C25.5 34 27 35.5 28.5 38C30.5 41 31.5 45 35 45C39.5 45 41.5 37.5 41.5 31C41.5 27.5 42 23.5 43.5 20.5C45.5 16.5 45.5 12 43.5 10C41.5 8 38.5 9 36.5 12C34.5 7.5 29.5 4 24 4Z" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <ellipse cx="17.5" cy="17" rx="2.5" ry="3" fill="rgba(200,240,255,0.4)"/>
+  <ellipse cx="30.5" cy="17" rx="2.5" ry="3" fill="rgba(200,240,255,0.4)"/>
+  <path d="M18 27C19.5 26 22 25.5 24 25.5C26 25.5 28.5 26 30 27" stroke="rgba(200,240,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+                        <div class="logo-text">Smile<span>Care</span></div>
+                    </a>
+                    <p>Your trusted dental care partner in Kerala. We are committed to providing the highest quality dental services in a comfortable and friendly environment.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Doctors</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#services">General Dentistry</a></li>
+                        <li><a href="#services">Cosmetic Dentistry</a></li>
+                        <li><a href="#services">Dental Implants</a></li>
+                        <li><a href="#services">Root Canal</a></li>
+                        <li><a href="#services">Orthodontics</a></li>
+                        <li><a href="#services">Pediatric Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone" style="font-size:12px;"></i> +91 98765 43210</a></li>
+                        <li><a href="mailto:info@smilecaredental.com"><i class="fas fa-envelope" style="font-size:12px;"></i> info@smilecaredental.com</a></li>
+                        <li><a href="#contact"><i class="fas fa-map-marker-alt" style="font-size:12px;"></i> MG Road, Kochi</a></li>
+                        <li><a href="#contact"><i class="fas fa-clock" style="font-size:12px;"></i> Mon-Sat: 9AM-8PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmileCare Dental Clinic. All rights reserved.</p>
+                <div class="designed-by">
+                    Designed & Developed by <a href="https://wa.me/918086575738?text=Hi%2C%20I%20saw%20your%20sample%20dental%20website%20and%20I%27m%20interested." target="_blank">Vyantra Studio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        });
+
+        // NAVBAR SCROLL
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // MOBILE MENU
+        function toggleMobile() {
+            const toggle = document.getElementById('mobileToggle');
+            const menu = document.getElementById('mobileMenu');
+            toggle.classList.toggle('active');
+            menu.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function closeMobile() {
+            const toggle = document.getElementById('mobileToggle');
+            const menu = document.getElementById('mobileMenu');
+            toggle.classList.remove('active');
+            menu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // SCROLL TO TOP
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // SCROLL REVEAL
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // SMOOTH SCROLL FOR NAV LINKS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // COUNTER ANIMATION
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                // Simple presence animation - already handled by CSS
+            });
+        }
+
+        // Active nav link highlight
+        const sections = document.querySelectorAll('section[id]');
+        
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 100;
+            
+            
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.offsetHeight;
+            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                const id = section.getAttribute('id');
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.style.color = link.getAttribute('href') === '#' + id ? 'var(--primary)' : '';
+                });
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

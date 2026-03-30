@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# IDE/Editor config
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI/Tool context (if applicable)
+.gemini/
+.antigravity/
+
+# OS files
+.DS_Store
+Thumbs.db
